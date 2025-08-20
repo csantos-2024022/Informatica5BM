@@ -8,21 +8,26 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- *
- * @author Titi
- */
+
+
 public class Conexion {
-    
     Connection conexion;
-    
-    public Connection Conexion(){
+
+    public Connection Conexion() {
         try {
             Class.forName("com.mysql.jdbc.Driver");
-            conexion = DriverManager.getConnection("jdbc:mysql://localhost:3306/DB_PerfumeriaYAccesorios?useSSL=false", "root", "admin");
-        } catch (ClassNotFoundException | SQLException e) {
+            String url = "jdbc:mysql://localhost:3306/DBTiendaCasa?useSSL=false&allowPublicKeyRetrieval=true";
+            String user = "root";
+            String password = "admin";
+            conexion = DriverManager.getConnection(url, user, password);
+            System.out.println("Conexión exitosa a DBTiendaCasa a las " + new java.util.Date());
+        } catch (ClassNotFoundException e) {
+            System.out.println("Error: Driver no encontrado - " + e.getMessage());
+            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Error SQL: " + e.getMessage());
+            e.printStackTrace();
         }
         return conexion;
     }
-    
 }

@@ -5,13 +5,13 @@ public class Vendedor {
     int codigoVendedor;
     String nombreVendedor;
     String apellido;
-    String telefono;
+    int telefono;
     String correo;
 
     public Vendedor() {
     }
 
-    public Vendedor(int codigoVendedor, String nombreVendedor, String apellido, String telefono, String correo) {
+    public Vendedor(int codigoVendedor, String nombreVendedor, String apellido, int telefono, String correo) {
         this.codigoVendedor = codigoVendedor;
         this.nombreVendedor = nombreVendedor;
         this.apellido = apellido;
@@ -43,11 +43,11 @@ public class Vendedor {
         this.apellido = apellido;
     }
 
-    public String getTelefono() {
+    public int getTelefono() {
         return telefono;
     }
 
-    public void setTelefono(String telefono) {
+    public void setTelefono(int telefono) {
         this.telefono = telefono;
     }
 
